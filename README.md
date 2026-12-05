@@ -16,7 +16,7 @@ Its Windows app, <b>Peeper Keeper</b>, installs it, updates it and lets you mana
 - 🕶️ **Spots camera glasses** such as Meta Ray-Ban and Oakley, and other smart glasses, by their Bluetooth signals.
 - 📍 **Spots trackers** following you: AirTags and other Find My tags, Tile, Samsung SmartTag and Google Find My tags.
 - 📷 **Watches for surveillance gear** such as Flock license-plate cameras, by the Bluetooth names and maker IDs other projects have reported. These haven't been confirmed against a real unit yet.
-- 🎯 **Profiles** choose what it watches for: glasses and trackers, or only surveillance gear.
+- 🎯 **Profiles you build:** watch for any mix of glasses, trackers, surveillance gear, drones, watches, vehicles and more, then switch single kinds on or off. Keep several and swap between them on the Pager.
 - 🔔 **Tells you plainly:** buzz, beep and lights, what it found and how close it is. One button to dismiss, snooze or go quiet.
 - 📡 **Sonar mode** saves battery. The radio sleeps until you ping, then it sweeps and shows what's around.
 - 👀 **Watch** shows everything the Pager hears as a radar or a list that never jumps around, and you can teach it new devices.
@@ -127,6 +127,9 @@ Plug the Pager in and the app shows everything it knows. Changes reach the Pager
 <tr>
 <td><img src="images/app-tones.png" alt="Peeper Keeper's Ringtones page: the tune for glasses and for trackers, and tunes to choose from"><br><b>Ringtones</b>: hear them on your PC, or play them on the Pager</td>
 <td><img src="images/app-settings.png" alt="Peeper Keeper's Settings page: how it alerts, repeat, snooze, screen, range and time zone"><br><b>Settings</b>: alert style, repeat, snooze, screen, range, time zone</td>
+</tr>
+<tr>
+<td colspan="2"><img src="images/app-profile.png" alt="Peeper Keeper's New profile panel: a name, and groups to watch for (Glasses, Trackers and Surveillance ticked; watches, audio, phones, vehicles, medical, smart home, drones and computers available), with the kinds it alerts on listed below"><br><b>Profiles</b>: tick any mix of groups, then switch single kinds on or off. A group with nothing in it yet fills up as you teach it devices, by maker, by name or straight from Nearby now.</td>
 </tr>
 <tr>
 <td colspan="2"><img src="images/app-flash.png" alt="Peeper Keeper's Flash &amp; restore page: install or update Peeper Beeper, or restore Hak5's firmware"><br><b>Flash &amp; restore</b>: install or update Peeper Beeper in under a minute, or put Hak5's own firmware back</td>
