@@ -5,7 +5,7 @@
 <p align="center"><b>Turn a Hak5 <a href="https://shop.hak5.org/products/pager">WiFi Pineapple Pager</a> into a pocket detector for camera glasses, Bluetooth trackers and surveillance gear.</b><br>
 Its Windows app installs it, updates it and lets you manage it from your PC.</p>
 
-<p align="center"><img src="images/pager-sonar.gif" width="480" alt="The Pager pinging with Sonar and finding glasses and a tracker"></p>
+<p align="center"><img src="images/pager-sonar.gif" width="520" alt="The Pager pinging with Sonar and finding glasses and a tracker"></p>
 
 <p align="center"><a href="https://github.com/fmdone23/pager-releases/releases/latest/download/BlipScout.exe"><b>⬇ Download BlipScout.exe</b></a> · Windows 10 / 11 · no install needed</p>
 
@@ -15,33 +15,34 @@ Its Windows app installs it, updates it and lets you manage it from your PC.</p>
 
 You need a Hak5 [WiFi Pineapple Pager](https://shop.hak5.org/products/pager) and a PC running Windows 10, Windows 11 or Linux.
 
-1. Set up the Pager with [Hak5's setup guide](https://docs.hak5.org/wifi-pineapple-pager/setup/unboxing-setup). Leave SSH on.
-2. Download [BlipScout.exe](https://github.com/fmdone23/pager-releases/releases/latest/download/BlipScout.exe) and run it. If Windows warns, choose **More info → Run anyway**.
-3. Plug the Pager into the PC. Enter the Pager's password when the app asks.
-4. In **Flash & restore**, click **Flash**.
+There are two ways to install it. Steps for both are below.
+- **The app** (Windows): installs and updates BlipScout, plus a live radar, history, alert switches, profiles and ringtones from your PC. [See what the app does ↓](#blipscout-on-your-pc)
+- **The script** (Windows or Linux): installs, updates and removes BlipScout, and shows the Pager's stats. Nothing else. [See what the script does ↓](#without-the-app)
+
+First, set up the Pager with [Hak5's setup guide](https://docs.hak5.org/wifi-pineapple-pager/setup/unboxing-setup). Leave SSH on.
+
+**With the app**
+
+1. Download [BlipScout.exe](https://github.com/fmdone23/pager-releases/releases/latest/download/BlipScout.exe) and run it. If Windows warns, choose **More info → Run anyway**.
+2. Plug the Pager into the PC. Enter the Pager's password when the app asks.
+3. In **Flash & restore**, click **Flash**.
 
 To go back to stock Hak5: **Flash & restore → Restore**.
 
-**Without the app:**
-- **Windows:** download [blipscout-pager-windows.zip](https://github.com/fmdone23/pager-releases/releases/latest/download/blipscout-pager-windows.zip), extract it, plug in the Pager and double-click `blipscout.cmd`.
-- **Linux:** download [blipscout-pager-linux.tar.gz](https://github.com/fmdone23/pager-releases/releases/latest/download/blipscout-pager-linux.tar.gz), plug in the Pager, then run:
-  ```sh
-  tar xzf blipscout-pager-linux.tar.gz
-  ./blipscout-pager/blipscout.sh
-  ```
+**With the script**
 
-Enter the Pager's password the first time. Press **U** to install or update.
+1. Plug the Pager into the PC.
+2. Start the script:
+   - **Windows:** download [blipscout-pager-windows.zip](https://github.com/fmdone23/pager-releases/releases/latest/download/blipscout-pager-windows.zip), extract it and double-click `blipscout.cmd`.
+   - **Linux:** download [blipscout-pager-linux.tar.gz](https://github.com/fmdone23/pager-releases/releases/latest/download/blipscout-pager-linux.tar.gz), then run:
+     ```sh
+     tar xzf blipscout-pager-linux.tar.gz
+     ./blipscout-pager/blipscout.sh
+     ```
+3. Enter the Pager's password the first time.
+4. Press **U** to install.
 
-<img src="images/script-menu.png" width="560" alt="The script's menu: versions, the Pager's stats, and keys to update, check, refresh or remove">
-
-Or skip the menu with a switch:
-
-| Switch | Does |
-|---|---|
-| `--check` | Checks for a newer release |
-| `--stats` | Shows the Pager's details |
-| `--update` | Installs the newest BlipScout on the Pager |
-| `--uninstall` | Switches the Pager back to the Hak5 UI |
+To go back to stock Hak5: press **R**.
 
 ## What it does
 
@@ -112,6 +113,9 @@ Everything above is switched off, not removed. Hak5's system is still there, unt
 
 ### "Why not just install a Hak5 payload?"
 
+> [!NOTE]
+> Every comparison on this page (the table below, the battery runs and what the other tools do differently) was made as fairly as we could, on the same Pager, with the versions listed. The battery runs are one run each, in the same room. Your results may differ with another Pager, battery, room, firmware or version, or with different devices nearby. The other tools may also have changed since.
+
 Good question: there are payloads for the Pager that look for glasses and trackers, from Hak5's payload library and the community (for example [BluePine](https://forums.hak5.org/topic/63473-payloads-bluetooth-device-hunter-detection-scanning-tools-bluepine-suite/) and [Counter-Surveillance-Pager](https://github.com/daTechGuy/Counter-Surveillance-Pager)). They're excellent tools for people who already use a Pager. This project is built for someone who doesn't:
 
 | | A payload in Hak5's interface | This detector |
@@ -156,8 +160,6 @@ How each was set up:
 - **[Counter-Surveillance-Pager](https://github.com/daTechGuy/Counter-Surveillance-Pager)** v2026.10.04, started from Hak5's payload menu, with only "Rogue BLE trackers" and "Smart glasses" ticked and its Screen Sleep option on: its best case for battery. Its default has every category on, including Wi-Fi monitoring, which would use more.
 - **[BluePine](https://github.com/hak5/wifipineapplepager-payloads/tree/HEAD/library/user/reconnaissance/bt-bluepine)** v1.6 from Hak5's payload library, in Scan mode with its defaults. Its Detection mode can't be left running on its own (see below), so Scan mode shows what its scanning costs.
 
-One Pager and one run each, so treat it as an indication, not a lab result.
-
 ### What the other tools do differently
 
 Measured on the Pager and read from their code. Both do far more than glasses and trackers, and they're built for people who already use the Pager's toolkit, so none of this is a knock on them. It's why the numbers above differ, and the trade-offs you take on by using them as an all-day detector.
@@ -189,42 +191,78 @@ Measured on the Pager and read from their code. Both do far more than glasses an
 
 <table>
 <tr>
-<td align="center"><img src="images/pager-watch.gif" width="400" alt="The Pager's Watch screen: a half-circle radar with dots for nearby devices, glasses in red and a tracker in orange"><br><b>Watch</b>: a radar of everything it hears</td>
-<td align="center"><img src="images/pager-watch-list.png" width="400" alt="The Pager's Watch list: nearby devices by name, each with how close it is"><br>…or a list that keeps its order</td>
+<td width="58%"><img src="images/pager-home.png" width="440" alt="The Pager's home screen saying all clear, with a near-to-far line from very close to farther away"></td>
+<td><b>Home</b><br><br>All clear, or what's near and how close: very close, in the room, or farther away.</td>
 </tr>
 <tr>
-<td align="center"><img src="images/pager-home.png" width="400" alt="The Pager's home screen saying all clear, with a near-to-far line from very close to farther away"><br><b>Home</b>: all clear, from very close to farther away</td>
-<td align="center"><img src="images/pager-sonar.png" width="400" alt="The Pager after a Sonar ping: glasses nearby, very close, and a tracker farther away"><br><b>Sonar</b>: what one ping found</td>
+<td width="58%"><img src="images/pager-sonar.png" width="440" alt="The Pager after a Sonar ping: glasses nearby, very close, and a tracker farther away"></td>
+<td><b>Sonar</b><br><br>The radio sleeps until you ping. This is what one ping found.</td>
 </tr>
 <tr>
-<td align="center" colspan="2"><img src="images/pager-history.png" width="400" alt="The Pager's History screen: a list of glasses alerts by day, with times and how long each was near"><br><b>History</b>: every alert, when, and what you did about it</td>
+<td width="58%"><img src="images/pager-watch.gif" width="440" alt="The Pager's Watch screen: a half-circle radar with dots for nearby devices, glasses in red and a tracker in orange"></td>
+<td><b>Watch</b><br><br>A radar of every Bluetooth device it hears. Glasses are red, trackers orange.</td>
+</tr>
+<tr>
+<td width="58%"><img src="images/pager-watch-list.png" width="440" alt="The Pager's Watch list: nearby devices by name, each with how close it is"></td>
+<td><b>Watch, as a list</b><br><br>Press ◄ ► for a list that keeps its order.</td>
+</tr>
+<tr>
+<td width="58%"><img src="images/pager-history.png" width="440" alt="The Pager's History screen: a list of glasses alerts by day, with times and how long each was near"></td>
+<td><b>History</b><br><br>Every alert, when it was, how long it stayed, and what you did about it.</td>
 </tr>
 </table>
 
 ## BlipScout on your PC
 
-Plug the Pager in and the app shows everything it knows. Changes reach the Pager in a second.
+Plug the Pager in and the app shows everything it knows.
 
-<table>
-<tr>
-<td><img src="images/app-overview.png" alt="The app's Overview page: a copy of the Pager's screen, mode, alert counts, battery and updates"><br><b>Overview</b>: mode, battery, alerts this week and updates, with a live copy of the Pager's screen</td>
-<td><img src="images/app-live.png" alt="The app's Nearby now page: a radar and a list of every Bluetooth device the Pager hears"><br><b>Nearby now</b>: every Bluetooth device the Pager hears, live</td>
-</tr>
-<tr>
-<td><img src="images/app-library.png" alt="The app's What it alerts on page: each kind of device with an on/off switch"><br><b>What it alerts on</b>: every kind it knows, with a switch each. Add your own.</td>
-<td><img src="images/app-history.png" alt="The app's History page: alerts by day and time of day, the most seen, and a list of alerts"><br><b>History</b>: calendar, time of day, most seen. Export to a spreadsheet.</td>
-</tr>
-<tr>
-<td><img src="images/app-tones.png" alt="The app's Ringtones page: the tune for glasses and for trackers, and tunes to choose from"><br><b>Ringtones</b>: hear them on your PC, or play them on the Pager</td>
-<td><img src="images/app-settings.png" alt="The app's Settings page: how it alerts, repeat, snooze, screen, range and time zone"><br><b>Settings</b>: alert style, repeat, snooze, screen, range, time zone</td>
-</tr>
-<tr>
-<td colspan="2"><img src="images/app-profile.png" alt="The app's New profile panel: a name, and groups to watch for (Glasses, Trackers and Surveillance ticked; watches, audio, phones, vehicles, medical, smart home, drones and computers available), with the kinds it alerts on listed below"><br><b>Profiles</b>: tick any mix of groups, then switch single kinds on or off. A group with nothing in it yet fills up as you teach it devices, by maker, by name or straight from Nearby now.</td>
-</tr>
-<tr>
-<td colspan="2"><img src="images/app-flash.png" alt="The app's Flash &amp; restore page: install or update BlipScout, or restore Hak5's firmware"><br><b>Flash &amp; restore</b>: install or update BlipScout in under a minute, or put Hak5's own firmware back</td>
-</tr>
-</table>
+### Overview
+
+Mode, battery, alerts this week and updates, with a live copy of the Pager's screen.
+
+<p align="center"><img src="images/app-overview.png" width="800" alt="The app's Overview page: a copy of the Pager's screen, mode, alert counts, battery and updates"></p>
+
+### Nearby now
+
+Every Bluetooth device the Pager hears, live. Glasses are red, trackers orange.
+
+<p align="center"><img src="images/app-live.png" width="800" alt="The app's Nearby now page: a radar and a list of every Bluetooth device the Pager hears"></p>
+
+### What it alerts on
+
+Every kind it knows, with a switch each. Add your own by maker or by name, or teach it a device from Nearby now.
+
+<p align="center"><img src="images/app-library.png" width="800" alt="The app's What it alerts on page: each kind of device with an on/off switch"></p>
+
+### Profiles
+
+Tick any mix of groups, then switch single kinds on or off.
+
+<p align="center"><img src="images/app-profile.png" width="380" alt="The app's New profile panel: a name, and groups to watch for, with the kinds it alerts on listed below"></p>
+
+### History
+
+Alerts by day and time of day, the most seen, and every alert. Export to a spreadsheet.
+
+<p align="center"><img src="images/app-history.png" width="800" alt="The app's History page: alerts by day and time of day, the most seen, and a list of alerts"></p>
+
+### Ringtones
+
+A tune for glasses and one for trackers. Hear them on your PC, or play them on the Pager.
+
+<p align="center"><img src="images/app-tones.png" width="800" alt="The app's Ringtones page: the tune for glasses and for trackers, and tunes to choose from"></p>
+
+### Settings
+
+How it alerts, repeat, snooze, screen, range and time zone. Changes reach the Pager in a second.
+
+<p align="center"><img src="images/app-settings.png" width="800" alt="The app's Settings page: how it alerts, repeat, snooze, screen, range and time zone"></p>
+
+### Flash & restore
+
+Install or update BlipScout in under a minute, or put Hak5's own firmware back.
+
+<p align="center"><img src="images/app-flash.png" width="800" alt="The app's Flash & restore page: install or update BlipScout, or restore Hak5's firmware"></p>
 
 ## Watch from your PC
 
@@ -234,6 +272,23 @@ Leave the Pager plugged in and the app's **Nearby now** page becomes a live rada
 <sub>Use the Pager as a sensor and your PC as its sonar screen to discover, in real time, what's nearby.</sub></p>
 
 The radar needs the Pager in Listening mode. In Sonar the radio sleeps between pings, so the page offers a **Ping now** button instead.
+
+## Without the app
+
+The script installs, updates and removes BlipScout from Windows or Linux, with no app. Run it with no switch for its menu: versions, the Pager's stats, and a key for each job.
+
+<p align="center"><img src="images/script-menu.png" width="560" alt="The script's menu: versions, the Pager's stats, and keys to update, check, refresh or remove"></p>
+
+Or skip the menu with a switch:
+
+| Switch | Does |
+|---|---|
+| `--check` | Checks for a newer release |
+| `--stats` | Shows the Pager's details |
+| `--update` | Installs the newest BlipScout on the Pager |
+| `--uninstall` | Switches the Pager back to the Hak5 UI |
+
+Settings, alerts and profiles stay as they are on the Pager. Change them on the Pager, or with the app.
 
 ## Updates
 
