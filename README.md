@@ -1,15 +1,47 @@
-<h1 align="center">Peeper Beeper</h1>
+<h1 align="center">BlipScout</h1>
 
 <p align="center"><i>We like watching stuff that watches stuff.</i></p>
 
 <p align="center"><b>Turn a Hak5 <a href="https://shop.hak5.org/products/pager">WiFi Pineapple Pager</a> into a pocket detector for camera glasses, Bluetooth trackers and surveillance gear.</b><br>
-Its Windows app, <b>Peeper Keeper</b>, installs it, updates it and lets you manage it from your PC.</p>
+Its Windows app installs it, updates it and lets you manage it from your PC.</p>
 
 <p align="center"><img src="images/pager-sonar.gif" width="480" alt="The Pager pinging with Sonar and finding glasses and a tracker"></p>
 
-<p align="center"><a href="https://github.com/fmdone23/pager-releases/releases/latest"><b>⬇ Download PeeperKeeper.exe</b></a> · Windows 10 / 11 · no install needed</p>
+<p align="center"><a href="https://github.com/fmdone23/pager-releases/releases/latest/download/BlipScout.exe"><b>⬇ Download BlipScout.exe</b></a> · Windows 10 / 11 · no install needed</p>
 
 ---
+
+## Quick start
+
+You need a Hak5 [WiFi Pineapple Pager](https://shop.hak5.org/products/pager) and a PC running Windows 10, Windows 11 or Linux.
+
+1. Set up the Pager with [Hak5's setup guide](https://docs.hak5.org/wifi-pineapple-pager/setup/unboxing-setup). Leave SSH on.
+2. Download [BlipScout.exe](https://github.com/fmdone23/pager-releases/releases/latest/download/BlipScout.exe) and run it. If Windows warns, choose **More info → Run anyway**.
+3. Plug the Pager into the PC. Enter the Pager's password when the app asks.
+4. In **Flash & restore**, click **Flash**.
+
+To go back to stock Hak5: **Flash & restore → Restore**.
+
+**Without the app:**
+- **Windows:** download [blipscout-pager-windows.zip](https://github.com/fmdone23/pager-releases/releases/latest/download/blipscout-pager-windows.zip), extract it, plug in the Pager and double-click `blipscout.cmd`.
+- **Linux:** download [blipscout-pager-linux.tar.gz](https://github.com/fmdone23/pager-releases/releases/latest/download/blipscout-pager-linux.tar.gz), plug in the Pager, then run:
+  ```sh
+  tar xzf blipscout-pager-linux.tar.gz
+  ./blipscout-pager/blipscout.sh
+  ```
+
+Enter the Pager's password the first time. Press **U** to install or update.
+
+<img src="images/script-menu.png" width="560" alt="The script's menu: versions, the Pager's stats, and keys to update, check, refresh or remove">
+
+Or skip the menu with a switch:
+
+| Switch | Does |
+|---|---|
+| `--check` | Checks for a newer release |
+| `--stats` | Shows the Pager's details |
+| `--update` | Installs the newest BlipScout on the Pager |
+| `--uninstall` | Switches the Pager back to the Hak5 UI |
 
 ## What it does
 
@@ -31,7 +63,7 @@ The WiFi Pineapple Pager is a great piece of hardware: a pocket-sized Linux comp
 
 I wanted the opposite: something I could hand to a family member that does **one job, quietly, all day**. Tell me if someone near me is wearing camera glasses or if a tracker is following me. No menus to get lost in, no attack tools one wrong button away, and as much battery as the hardware can give.
 
-So Peeper Beeper turns the Pager into a **single-purpose detector**. It still runs on Hak5's own system underneath, but at power-on it starts the detector instead of Hak5's interface, and it switches off everything a detector doesn't need.
+So BlipScout turns the Pager into a **single-purpose detector**. It still runs on Hak5's own system underneath, but at power-on it starts the detector instead of Hak5's interface, and it switches off everything a detector doesn't need.
 
 ### What gets switched off
 
@@ -53,7 +85,7 @@ So Peeper Beeper turns the Pager into a **single-purpose detector**. It still ru
 - **Wi-Fi is off.** The detector unplugs the Wi-Fi drivers from the radios, so no Wi-Fi interface exists at all and the chips can idle. The Pager doesn't broadcast, join or monitor any Wi-Fi network. It's Bluetooth only.
 - **No recon logging.** Hak5's Bluetooth scanner normally records everything it hears to a database on the Pager. The detector turns that off: less wear on the storage, less work for the processor, and no long-term log of the people around you.
 - **Sonar can put the Bluetooth radio to sleep** between pings, for the longest battery life.
-- **SSH (remote login) is the one way in that stays.** It's how Peeper Keeper talks to the Pager over the USB cable. You can switch it off on the Pager under Menu → Advanced → SSH if you'll never plug it into a PC.
+- **SSH (remote login) is the one way in that stays.** It's how the BlipScout app talks to the Pager over the USB cable. You can switch it off on the Pager under Menu → Advanced → SSH if you'll never plug it into a PC.
 
 **Measured on a Pager** (firmware 2.1.0), the same Pager in each mode:
 
@@ -67,16 +99,16 @@ So Peeper Beeper turns the Pager into a **single-purpose detector**. It still ru
 | **Background programs** | The detector, Hak5's Bluetooth scanner and Linux basics | Those, plus Hak5's interface, the WiFi Pineapple engine (`pineapd`), the time client and the job scheduler (`atd`) |
 | **Recording what's nearby** | Nothing kept | Hak5's recon databases in `/root/recon` keep growing |
 
-The result: about **5 hours** of always-on listening, and longer in Sonar, and a Pager that goes straight from power-on to "All clear".
+The result: about **5 hours** of always-on listening, and nearly **6** in Sonar ([measured side by side](#measured-side-by-side-battery-life)), and a Pager that goes straight from power-on to "All clear".
 
 ### Nothing is deleted
 
 Everything above is switched off, not removed. Hak5's system is still there, untouched:
 
 - **Hold the green button while switching on** to start Hak5's interface just this once, or set **Menu → Advanced → Boot into** to Hak5 UI to make it stick.
-- **Menu → Advanced → Exit to Hak5 UI** switches over any time. A **Peeper Beeper** entry in Hak5's payloads brings you back.
+- **Menu → Advanced → Exit to Hak5 UI** switches over any time. A **BlipScout** entry in Hak5's payloads brings you back.
 - If the detector ever crashes three times in a minute, the Pager falls back to Hak5's interface by itself, so it's never stuck.
-- **Peeper Keeper's Restore** puts Hak5's official firmware back completely, and uninstalling turns back on exactly the services that were on before.
+- **The app's Restore** puts Hak5's official firmware back completely, and uninstalling turns back on exactly the services that were on before.
 
 ### "Why not just install a Hak5 payload?"
 
@@ -95,6 +127,64 @@ Good question: there are payloads for the Pager that look for glasses and tracke
 
 If you want the full Pager toolkit, keep Hak5's interface and use those payloads. If you want a Pager that's only a glasses and tracker detector, that's what this is.
 
+### Measured side by side: battery life
+
+The same Pager, charged full each time and left on a desk in a 24 °C (75 °F) room until it switched itself off. Each run was set up to watch for glasses and trackers, and a logger read the battery's fuel gauge every minute.
+
+<p align="center"><img src="images/battery-runs.svg" width="760" alt="Battery left over time and average power: BlipScout Sonar 5 h 48 min at 1.31 W, Listening 4 h 50 min at 1.56 W, Counter-Surveillance-Pager 2 h 53 min at 2.55 W, BluePine Scan mode 2 h 34 min at 2.78 W"></p>
+
+| | BlipScout, Sonar | BlipScout, Listening | Counter-Surveillance-Pager | BluePine, Scan mode |
+|---|---|---|---|---|
+| **Run time** | **5 h 48 min** | **4 h 50 min** | 2 h 53 min | 2 h 34 min |
+| **Average power** | **1.31 W** | **1.56 W** | 2.55 W | 2.78 W |
+| **Battery temperature after 2 h** | 44.2 °C (111.6 °F) | 44.8 °C (112.6 °F) | 59.6 °C (139.3 °F) | 62.4 °C (144.3 °F) |
+| **Listening for glasses and trackers** | When you ping | All the time | About 12 s in every 22 s | Doesn't look for them: it lists every device |
+| **Wi-Fi interfaces up** | None | None | 3 | 3 |
+| **Screen** | Dark until something needs you | Dark until something needs you | Asleep (its Screen Sleep option on) | On all run |
+| **Button and d-pad lights** | Dark, apart from a 1-second teal blink every 10 s | Dark | 10 lit all run | Mostly 6 lit |
+| **Processor load (average)** | 0.05 | 0.24 | 1.65 | 1.60 |
+
+Listening on BlipScout ran **1.7 times as long** as Counter-Surveillance-Pager on about **40 % less power**, and its battery ran 15 to 18 °C (27 to 32 °F) cooler. Sonar added about another hour.
+
+<p align="center"><img src="images/battery-temps.svg" width="760" alt="Battery temperature over each run: BlipScout settles at about 44 °C (112 °F) in both modes, while the two payloads run at 56 to 63 °C (133 to 145 °F)"></p>
+
+The temperature is the battery's own sensor, read through its fuel gauge every minute: the battery inside the Pager, not the outside of the case. Every run starts warm from charging. With BlipScout the battery then cools and settles at about 44 °C (112 °F) in either mode. With the two payloads it climbs instead, peaking at 61 to 63 °C (142 to 145 °F), with Wi-Fi radios, Hak5's interface and their scanning all running.
+
+How each was set up:
+
+- **BlipScout:** default settings. Listening was version 1.2.1, Sonar 1.3.0, with no pings made during the Sonar run.
+- **[Counter-Surveillance-Pager](https://github.com/daTechGuy/Counter-Surveillance-Pager)** v2026.10.04, started from Hak5's payload menu, with only "Rogue BLE trackers" and "Smart glasses" ticked and its Screen Sleep option on: its best case for battery. Its default has every category on, including Wi-Fi monitoring, which would use more.
+- **[BluePine](https://github.com/hak5/wifipineapplepager-payloads/tree/HEAD/library/user/reconnaissance/bt-bluepine)** v1.6 from Hak5's payload library, in Scan mode with its defaults. Its Detection mode can't be left running on its own (see below), so Scan mode shows what its scanning costs.
+
+One Pager and one run each, so treat it as an indication, not a lab result.
+
+### What the other tools do differently
+
+Measured on the Pager and read from their code. Both do far more than glasses and trackers, and they're built for people who already use the Pager's toolkit, so none of this is a knock on them. It's why the numbers above differ, and the trade-offs you take on by using them as an all-day detector.
+
+**Counter-Surveillance-Pager**
+
+- Runs on top of Hak5's interface, with Wi-Fi up (a client and two monitoring radios) and the WiFi Pineapple engine recording Wi-Fi recon in the background.
+- Listens in rounds: a 7-second Bluetooth Classic search, the radio reset, a 12-second LE scan, then a short pause. Glasses and trackers use LE, so it's listening for them about 12 seconds in every 22.
+- In our run, 162 of its LE scans failed to start ("Set scan parameters failed"), so some rounds didn't listen at all.
+- It treats its glasses matches as unverified: it logs them and shows them on its screen, with no sound, buzz or light, and logs each device once. A Flipper Zero playing a Meta glasses signal nearby was logged once, silently.
+- With its screen asleep, the button and d-pad lights stayed lit.
+
+**BluePine**
+
+- Its Detection mode runs one round (2 min 43 s on our Pager), then waits for the green button and asks "End scan(s)?" before scanning again. It can't be left to listen on its own.
+- Its AirTag check is switched off unless it's paired with extra ESP32 "nodes". AirTags are ordinary Bluetooth LE, and BlipScout and Counter-Surveillance-Pager both see them with the Pager alone.
+- Each round resets the Bluetooth adapter and scans Classic and LE for 7 seconds each, with the screen on to show results.
+- Scan mode lists every device rather than looking for glasses or trackers. In 54 of its 138 rounds it listed only 2 to 4 devices, against 19 to 26 in the rest, so some scans seem to have come up empty.
+- It installs `grep` and `evtest` from the internet on first run.
+
+**BlipScout's own limits**
+
+- Bluetooth only: a device that doesn't use Bluetooth, or is switched off, is invisible to it.
+- In Sonar it only knows what's around when you ping. Listening is the mode that watches all the time.
+- Its surveillance-gear signatures come from other projects' reports and haven't been confirmed against a real unit yet.
+- It gives up Hak5's toolkit while it runs. Switching back is one menu option away (see [Nothing is deleted](#nothing-is-deleted)).
+
 ## On the Pager
 
 <table>
@@ -111,57 +201,43 @@ If you want the full Pager toolkit, keep Hak5's interface and use those payloads
 </tr>
 </table>
 
-## Peeper Keeper on your PC
+## BlipScout on your PC
 
 Plug the Pager in and the app shows everything it knows. Changes reach the Pager in a second.
 
 <table>
 <tr>
-<td><img src="images/app-overview.png" alt="Peeper Keeper's Overview page: a copy of the Pager's screen, mode, alert counts, battery and updates"><br><b>Overview</b>: mode, battery, alerts this week and updates, with a live copy of the Pager's screen</td>
-<td><img src="images/app-live.png" alt="Peeper Keeper's Nearby now page: a radar and a list of every Bluetooth device the Pager hears"><br><b>Nearby now</b>: every Bluetooth device the Pager hears, live</td>
+<td><img src="images/app-overview.png" alt="The app's Overview page: a copy of the Pager's screen, mode, alert counts, battery and updates"><br><b>Overview</b>: mode, battery, alerts this week and updates, with a live copy of the Pager's screen</td>
+<td><img src="images/app-live.png" alt="The app's Nearby now page: a radar and a list of every Bluetooth device the Pager hears"><br><b>Nearby now</b>: every Bluetooth device the Pager hears, live</td>
 </tr>
 <tr>
-<td><img src="images/app-library.png" alt="Peeper Keeper's What it alerts on page: each kind of device with an on/off switch"><br><b>What it alerts on</b>: every kind it knows, with a switch each. Add your own.</td>
-<td><img src="images/app-history.png" alt="Peeper Keeper's History page: alerts by day and time of day, the most seen, and a list of alerts"><br><b>History</b>: calendar, time of day, most seen. Export to a spreadsheet.</td>
+<td><img src="images/app-library.png" alt="The app's What it alerts on page: each kind of device with an on/off switch"><br><b>What it alerts on</b>: every kind it knows, with a switch each. Add your own.</td>
+<td><img src="images/app-history.png" alt="The app's History page: alerts by day and time of day, the most seen, and a list of alerts"><br><b>History</b>: calendar, time of day, most seen. Export to a spreadsheet.</td>
 </tr>
 <tr>
-<td><img src="images/app-tones.png" alt="Peeper Keeper's Ringtones page: the tune for glasses and for trackers, and tunes to choose from"><br><b>Ringtones</b>: hear them on your PC, or play them on the Pager</td>
-<td><img src="images/app-settings.png" alt="Peeper Keeper's Settings page: how it alerts, repeat, snooze, screen, range and time zone"><br><b>Settings</b>: alert style, repeat, snooze, screen, range, time zone</td>
+<td><img src="images/app-tones.png" alt="The app's Ringtones page: the tune for glasses and for trackers, and tunes to choose from"><br><b>Ringtones</b>: hear them on your PC, or play them on the Pager</td>
+<td><img src="images/app-settings.png" alt="The app's Settings page: how it alerts, repeat, snooze, screen, range and time zone"><br><b>Settings</b>: alert style, repeat, snooze, screen, range, time zone</td>
 </tr>
 <tr>
-<td colspan="2"><img src="images/app-profile.png" alt="Peeper Keeper's New profile panel: a name, and groups to watch for (Glasses, Trackers and Surveillance ticked; watches, audio, phones, vehicles, medical, smart home, drones and computers available), with the kinds it alerts on listed below"><br><b>Profiles</b>: tick any mix of groups, then switch single kinds on or off. A group with nothing in it yet fills up as you teach it devices, by maker, by name or straight from Nearby now.</td>
+<td colspan="2"><img src="images/app-profile.png" alt="The app's New profile panel: a name, and groups to watch for (Glasses, Trackers and Surveillance ticked; watches, audio, phones, vehicles, medical, smart home, drones and computers available), with the kinds it alerts on listed below"><br><b>Profiles</b>: tick any mix of groups, then switch single kinds on or off. A group with nothing in it yet fills up as you teach it devices, by maker, by name or straight from Nearby now.</td>
 </tr>
 <tr>
-<td colspan="2"><img src="images/app-flash.png" alt="Peeper Keeper's Flash &amp; restore page: install or update Peeper Beeper, or restore Hak5's firmware"><br><b>Flash &amp; restore</b>: install or update Peeper Beeper in under a minute, or put Hak5's own firmware back</td>
+<td colspan="2"><img src="images/app-flash.png" alt="The app's Flash &amp; restore page: install or update BlipScout, or restore Hak5's firmware"><br><b>Flash &amp; restore</b>: install or update BlipScout in under a minute, or put Hak5's own firmware back</td>
 </tr>
 </table>
 
 ## Watch from your PC
 
-Leave the Pager plugged in and Peeper Keeper's **Nearby now** page becomes a live radar on your screen. Every Bluetooth device it hears is a dot that drifts nearer and farther as it moves. Glasses are red, trackers orange, everything else grey. Point at a dot to see what it is.
+Leave the Pager plugged in and the app's **Nearby now** page becomes a live radar on your screen. Every Bluetooth device it hears is a dot that drifts nearer and farther as it moves. Glasses are red, trackers orange, everything else grey. Point at a dot to see what it is.
 
-<p align="center"><img src="images/app-radar.gif" width="560" alt="Peeper Keeper's live radar: a sweep turns while dots for nearby Bluetooth devices drift nearer and farther, glasses in red and a tracker in orange"><br>
+<p align="center"><img src="images/app-radar.gif" width="560" alt="The app's live radar: a sweep turns while dots for nearby Bluetooth devices drift nearer and farther, glasses in red and a tracker in orange"><br>
 <sub>Use the Pager as a sensor and your PC as its sonar screen to discover, in real time, what's nearby.</sub></p>
 
 The radar needs the Pager in Listening mode. In Sonar the radio sleeps between pings, so the page offers a **Ping now** button instead.
 
-## Getting started with a new Pager
-
-**You need:** a Hak5 [WiFi Pineapple Pager](https://shop.hak5.org/products/pager), a USB-C cable that carries data (some only charge), and a Windows 10 or 11 PC.
-
-1. **Set up the Pager once with Hak5's setup.** Charge it and switch it on with the power button on top. Follow the steps on its screen. When it asks for a **password**, pick one and write it down. Leave **SSH** switched on (it is by default).
-2. **Download [PeeperKeeper.exe](https://github.com/fmdone23/pager-releases/releases/latest)** and run it. Nothing to install. Windows may warn about a new app the first time; choose **More info → Run anyway**.
-3. **Plug the Pager into your PC.** Wait for the green dot at the top left of the app. The first time, type the Pager's password. It's only used once, so your Pager trusts your PC from then on, and it isn't saved.
-4. **Open Flash & restore and click Flash.** It takes under a minute.
-5. **Unplug.** From now on the Pager starts in Peeper Beeper every time it's switched on.
-
-The app's **Guide** page explains every button on the Pager, and the **Tour** shows its screens.
-
-**Changed your mind?** Flash & restore → **Restore** downloads Hak5's official firmware straight from Hak5 and puts the Pager back the way it came.
-
 ## Updates
 
-Peeper Keeper checks this page for new versions by itself and shows a green **Update** button when there is one. It replaces itself in a few seconds, then offers to update the Pager too. Updating the Pager keeps its settings, switches and history.
+The app checks this page for new versions by itself and shows a green **Update** button when there is one. It replaces itself in a few seconds, then offers to update the Pager too. Updating the Pager keeps its settings, switches and history.
 
 Every update is **signed**. The app only installs one whose signature matches the key built into it, and whose file matches its checksum, so nobody else can push an update to it.
 
@@ -174,6 +250,6 @@ Every update is **signed**. The app only installs one whose signature matches th
 ## Good to know
 
 - Tested on Hak5 Pager firmware **2.1.0**.
-- Peeper Beeper only exists because Hak5 made the [WiFi Pineapple Pager](https://shop.hak5.org/products/pager) such an open, hackable little device. Thank you, Hak5.
+- BlipScout only exists because Hak5 made the [WiFi Pineapple Pager](https://shop.hak5.org/products/pager) such an open, hackable little device. Thank you, Hak5.
 - Not made by or connected with Hak5. "Hak5" and "WiFi Pineapple" are Hak5's trademarks.
 - Detection is a best guess from Bluetooth signals. It can miss devices and can be wrong, so use it as a helpful heads-up, not a guarantee.
