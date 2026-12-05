@@ -99,9 +99,9 @@ Plug the Pager in and the app shows everything it knows.
 
 ### Overview
 
-Mode, battery, alerts this week and updates, with a live copy of the Pager's screen.
+Mode, battery, alerts this week and updates, with a live copy of the Pager's screen. After an update, it lists the new things the Pager can spot.
 
-<p align="center"><img src="images/app-overview.png" width="800" alt="The app's Overview page: a copy of the Pager's screen, mode, alert counts, battery and updates"></p>
+<p align="center"><img src="images/app-overview.png" width="800" alt="The app's Overview page: a copy of the Pager's screen, mode, alert counts, battery, updates, the last 7 days and the new things it can spot"></p>
 
 ### Nearby now
 
