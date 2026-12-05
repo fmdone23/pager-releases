@@ -2,7 +2,7 @@
 
 <p align="center"><i>We like watching stuff that watches stuff.</i></p>
 
-<p align="center"><b>Turn a Hak5 WiFi Pineapple Pager into a pocket detector for camera glasses and Bluetooth trackers.</b><br>
+<p align="center"><b>Turn a Hak5 <a href="https://shop.hak5.org/products/pager">WiFi Pineapple Pager</a> into a pocket detector for camera glasses, Bluetooth trackers and surveillance gear.</b><br>
 Its Windows app, <b>Peeper Keeper</b>, installs it, updates it and lets you manage it from your PC.</p>
 
 <p align="center"><img src="images/pager-sonar.gif" width="480" alt="The Pager pinging with Sonar and finding glasses and a tracker"></p>
@@ -15,7 +15,8 @@ Its Windows app, <b>Peeper Keeper</b>, installs it, updates it and lets you mana
 
 - 🕶️ **Spots camera glasses** such as Meta Ray-Ban and Oakley, and other smart glasses, by their Bluetooth signals.
 - 📍 **Spots trackers** following you: AirTags and other Find My tags, Tile, Samsung SmartTag and Google Find My tags.
-- 🎯 **Profiles** choose what it watches for: glasses and trackers, or only surveillance gear such as Flock cameras.
+- 📷 **Watches for surveillance gear** such as Flock license-plate cameras, by the Bluetooth names and maker IDs other projects have reported. These haven't been confirmed against a real unit yet.
+- 🎯 **Profiles** choose what it watches for: glasses and trackers, or only surveillance gear.
 - 🔔 **Tells you plainly:** buzz, beep and lights, what it found and how close it is. One button to dismiss, snooze or go quiet.
 - 📡 **Sonar mode** saves battery. The radio sleeps until you ping, then it sweeps and shows what's around.
 - 👀 **Watch** shows everything the Pager hears as a radar or a list that never jumps around, and you can teach it new devices.
@@ -66,7 +67,7 @@ So Peeper Beeper turns the Pager into a **single-purpose detector**. It still ru
 | **Background programs** | The detector, Hak5's Bluetooth scanner and Linux basics | Those, plus Hak5's interface, the WiFi Pineapple engine (`pineapd`), the time client and the job scheduler (`atd`) |
 | **Recording what's nearby** | Nothing kept | Hak5's recon databases in `/root/recon` keep growing |
 
-The result: about **6 hours** of always-on listening, or about **7 hours** in Sonar, and a Pager that goes straight from power-on to "All clear".
+The result: about **5 hours** of always-on listening, and longer in Sonar, and a Pager that goes straight from power-on to "All clear".
 
 ### Nothing is deleted
 
@@ -132,9 +133,18 @@ Plug the Pager in and the app shows everything it knows. Changes reach the Pager
 </tr>
 </table>
 
+## Watch from your PC
+
+Leave the Pager plugged in and Peeper Keeper's **Nearby now** page becomes a live radar on your screen. Every Bluetooth device it hears is a dot that drifts nearer and farther as it moves. Glasses are red, trackers orange, everything else grey. Point at a dot to see what it is.
+
+<p align="center"><img src="images/app-radar.gif" width="560" alt="Peeper Keeper's live radar: a sweep turns while dots for nearby Bluetooth devices drift nearer and farther, glasses in red and a tracker in orange"><br>
+<sub>Use the Pager as a sensor and your PC as its sonar screen to discover, in real time, what's nearby.</sub></p>
+
+The radar needs the Pager in Listening mode. In Sonar the radio sleeps between pings, so the page offers a **Ping now** button instead.
+
 ## Getting started with a new Pager
 
-**You need:** a Hak5 WiFi Pineapple Pager, a USB-C cable that carries data (some only charge), and a Windows 10 or 11 PC.
+**You need:** a Hak5 [WiFi Pineapple Pager](https://shop.hak5.org/products/pager), a USB-C cable that carries data (some only charge), and a Windows 10 or 11 PC.
 
 1. **Set up the Pager once with Hak5's setup.** Charge it and switch it on with the power button on top. Follow the steps on its screen. When it asks for a **password**, pick one and write it down. Leave **SSH** switched on (it is by default).
 2. **Download [PeeperKeeper.exe](https://github.com/fmdone23/pager-releases/releases/latest)** and run it. Nothing to install. Windows may warn about a new app the first time; choose **More info → Run anyway**.
@@ -161,5 +171,6 @@ Every update is **signed**. The app only installs one whose signature matches th
 ## Good to know
 
 - Tested on Hak5 Pager firmware **2.1.0**.
+- Peeper Beeper only exists because Hak5 made the [WiFi Pineapple Pager](https://shop.hak5.org/products/pager) such an open, hackable little device. Thank you, Hak5.
 - Not made by or connected with Hak5. "Hak5" and "WiFi Pineapple" are Hak5's trademarks.
 - Detection is a best guess from Bluetooth signals. It can miss devices and can be wrong, so use it as a helpful heads-up, not a guarantee.
