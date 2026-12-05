@@ -49,7 +49,7 @@ To go back to stock Hak5: press **R**.
 - 🕶️ **Spots camera glasses** such as Meta Ray-Ban and Oakley, and other smart glasses, by their Bluetooth signals.
 - 📍 **Spots trackers** following you: AirTags and other Find My tags, Tile, Samsung SmartTag and Google Find My tags.
 - 📷 **Watches for surveillance gear** such as Flock license-plate cameras, by the Bluetooth names and maker IDs other projects have reported. These haven't been confirmed against a real unit yet.
-- 🎯 **Profiles you build:** watch for any mix of glasses, trackers, surveillance gear, drones, watches, vehicles and more, then switch single kinds on or off. Keep several and swap between them on the Pager.
+- 🎯 **Profiles you build:** watch for any mix of glasses, trackers, surveillance gear, drones, watches, vehicles and more, then switch single fingerprints on or off. Keep several and swap between them on the Pager.
 - 🔔 **Tells you plainly:** buzz, beep and lights, what it found and how close it is. One button to dismiss, snooze or go quiet.
 - 📡 **Sonar mode** saves battery. The radio sleeps until you ping, then it sweeps and shows what's around.
 - 👀 **Watch** shows everything the Pager hears as a radar or a list that never jumps around, and you can teach it new devices.
@@ -110,15 +110,15 @@ Every Bluetooth device the Pager hears, live. Glasses are red, trackers orange.
 
 ### What it alerts on
 
-Every kind it knows, with a switch each. Add your own by maker or by name, or teach it a device from Nearby now.
+Every fingerprint it knows (what it recognises a device by), with a switch each. Add your own by maker or by name, or teach it a device from Nearby now.
 
-<p align="center"><img src="images/app-library.png" width="800" alt="The app's What it alerts on page: each kind of device with an on/off switch"></p>
+<p align="center"><img src="images/app-library.png" width="800" alt="The app's What it alerts on page: each fingerprint with an on/off switch"></p>
 
 ### Profiles
 
-Tick any mix of groups, then switch single kinds on or off.
+Tick any mix of groups, then switch single fingerprints on or off.
 
-<p align="center"><img src="images/app-profile.png" width="380" alt="The app's New profile panel: a name, and groups to watch for, with the kinds it alerts on listed below"></p>
+<p align="center"><img src="images/app-profile.png" width="380" alt="The app's New profile panel: a name, and groups to watch for, with the fingerprints it alerts on listed below"></p>
 
 ### History
 
@@ -249,7 +249,7 @@ Good question: there are payloads for the Pager that look for glasses and tracke
 | **Who it's for** | People comfortable with a pentest toolkit | Anyone. Plain words, big alerts, one-button answers |
 | **Alerts** | Whatever the payload shows | Buzz, beep and lights, then Dismiss, Snooze or Quiet, with repeats until answered |
 | **Afterwards** | Usually a log file | A History of every alert, on the Pager and in the app |
-| **Choosing what alerts** | Edit the payload | A switch per kind, and teach it your own devices |
+| **Choosing what alerts** | Edit the payload | A switch per fingerprint, and teach it your own devices |
 | **Managing it** | SSH and files | A Windows app: settings, live view, ringtones, updates |
 | **Updates** | Copy new files by hand | The app checks, downloads a signed update and flashes it for you |
 
