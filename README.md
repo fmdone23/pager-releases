@@ -16,7 +16,7 @@ Its Windows app installs it, updates it and lets you manage it from your PC.</p>
 You need a Hak5 [WiFi Pineapple Pager](https://shop.hak5.org/products/pager) and a PC running Windows 10, Windows 11 or Linux.
 
 There are two ways to install it. Steps for both are below.
-- **The app** (Windows): installs and updates BlipScout, plus a live radar, history, alert switches, profiles and ringtones from your PC. [See what the app does ↓](#blipscout-on-your-pc)
+- **The app** (Windows): installs and updates BlipScout and keeps the Pager's list of Bluetooth makers current, plus a live radar, history, alert switches, profiles and ringtones from your PC. [See what the app does ↓](#blipscout-on-your-pc)
 - **The script** (Windows or Linux): installs, updates and removes BlipScout, and shows the Pager's stats. Nothing else. [See what the script does ↓](#without-the-app)
 
 First, set up the Pager with [Hak5's setup guide](https://docs.hak5.org/wifi-pineapple-pager/setup/unboxing-setup). Leave SSH on.
@@ -63,6 +63,7 @@ Bluetooth only, so it can't see devices that don't use Bluetooth, and a device t
 - ⚡ **Just switch it on.** It starts at power-on. No menus, nothing to launch.
 - 🔋 **Lasts the longest.** Nearly 6 hours in Sonar and about 5 in Listening: up to twice as long as the payloads we tested, with the battery 15 to 18 °C (27 to 32 °F) cooler. [See the runs ↓](#measured-side-by-side-battery-life)
 - 📡 **Sends less.** No Wi-Fi at all, and in Sonar the radio has no power between pings. [See what it sends ↓](#on-the-air-what-it-gives-away)
+- 🆕 **Keeps up with new makers.** New companies join the official Bluetooth list all the time. The app brings the newest names to the Pager, so it shows a new maker's name instead of a number. [See how ↓](#maker-names)
 - ↩️ **Easy to undo.** Hak5's system stays on the Pager, untouched. Going back is one menu option. [See how ↓](#nothing-is-deleted)
 
 More detail, measurements and the other tools side by side: [How it compares ↓](#how-it-compares)
@@ -176,10 +177,19 @@ The app checks this page for new versions by itself and shows a green **Update**
 
 Every update is **signed**. The app only installs one whose signature matches the key built into it, and whose file matches its checksum, so nobody else can push an update to it.
 
+### Maker names
+
+The Pager names devices by their maker, from the list of Bluetooth companies in Hak5's firmware. New makers join the official list all the time, so the app can bring the Pager up to date:
+
+1. On the app's **Overview**, under **Updates**, click **Check now**. The app downloads the official list from bluetooth.com and shows how many makers the Pager can't name yet.
+2. Click **Copy to Pager**.
+
+The names go on the Pager's SD card. Hak5's own list stays as it is.
+
 ## Privacy
 
 - The Pager only **watches** Bluetooth. It never connects to, pairs with or changes the devices it hears.
-- What it hears stays on the Pager, and on your PC while you're using the app. There's no account and nothing is sent anywhere.
+- What it hears stays on the Pager, and in the copy the app keeps on your PC so it works with the Pager unplugged. There's no account and nothing is sent anywhere.
 - The app goes online only to check this page for updates, to download Hak5's firmware if you ask for a restore, and to download the official Bluetooth maker list if you ask it to.
 
 ## Why this exists
